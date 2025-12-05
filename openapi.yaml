@@ -1,0 +1,195 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: Kalluri Subbarao Documentation API
+  license:
+    name: MIT
+servers:
+  - url: https://api.kallurisubbarao.com/v1
+paths:
+  /projects:
+    get:
+      summary: List all documentation projects
+      operationId: listProjects
+      parameters:
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        200:
+          description: A paged array of documentation projects
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Projects'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create a new documentation project
+      operationId: createProject
+      responses:
+        201:
+          description: Project created successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /projects/{projectId}:
+    get:
+      summary: Get details of a specific documentation project
+      operationId: getProject
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          description: The unique identifier of the project to retrieve
+          schema:
+            type: string
+      responses:
+        200:
+          description: Project details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Projects'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      summary: Update an existing documentation project
+      operationId: updateProject
+      responses:
+        200:
+          description: Project updated successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      summary: Delete a documentation project
+      operationId: deleteProject
+      responses:
+        204:
+          description: Project deleted successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /docs:
+    get:
+      summary: Retrieve documentation pages and content
+      operationId: getDocumentation
+      parameters:
+        - name: project
+          in: query
+          description: Filter documentation by project ID
+          required: false
+          schema:
+            type: string
+      responses:
+        200:
+          description: Documentation content retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Documentation'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create new documentation content
+      operationId: createDocumentation
+      responses:
+        201:
+          description: Documentation content created successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Project:
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    Projects:
+      type: array
+      items:
+        $ref: '#/components/schemas/Project'
+    Documentation:
+      type: array
+      items:
+        $ref: '#/components/schemas/DocPage'
+    DocPage:
+      required:
+        - id
+        - title
+        - content
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        content:
+          type: string
+        projectId:
+          type: string
+          format: uuid
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    Error:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string

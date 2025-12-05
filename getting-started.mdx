@@ -1,0 +1,183 @@
+---
+title: Getting Started
+description: Step-by-step guide to setting up your first documentation project
+---
+
+## Setting Up Your Account
+
+Getting started with Kalluri Subbarao Documentation is straightforward. Begin by creating an account on our platform, which provides access to all documentation tools and features. The registration process takes less than five minutes and includes email verification for security.
+
+<Callout kind="info">All new accounts receive a free trial period with full access to premium features.</Callout>
+
+<Steps>
+  <Step title="Register" icon="user">
+    Visit kallurisubbarao.com and click "Sign Up". Provide your email address, choose a strong password, and complete the registration form.
+    
+    <CodeGroup tabs="Web Interface,CLI">
+      ```bash
+      # Using CLI tool
+      npm install -g kalluri-cli
+      kalluri auth register --email your@email.com
+      ```
+      ```javascript
+      // Programmatic registration
+      const response = await fetch('https://api.kallurisubbarao.com/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: 'your@email.com',
+          password: 'securepassword123'
+        })
+      });
+      const user = await response.json();
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your email inbox for a verification link. Click the link to activate your account and gain full access.
+  </Step>
+  <Step title="Create Organization" icon="users">
+    Set up an organization to manage team members and projects. Choose a unique name and configure basic settings.
+  </Step>
+  <Step title="First Project" icon="folder">
+    Create your first documentation project. Select a template and customize initial settings.
+    
+    <Tabs>
+      <Tab title="Basic Template" icon="file-text">
+        Start with a simple template for personal projects or small teams.
+        
+        <CodeGroup tabs="JSON Config,YAML Config">
+          ```json
+          {
+            "name": "My First Project",
+            "template": "basic",
+            "settings": {
+              "theme": "light",
+              "language": "en",
+              "private": false
+            }
+          }
+          ```
+          ```yaml
+          name: My First Project
+          template: basic
+          settings:
+            theme: light
+            language: en
+            private: false
+          ```
+        </CodeGroup>
+      </Tab>
+      <Tab title="Advanced Template" icon="settings">
+        Choose the advanced template for complex documentation with multiple sections and API references.
+        
+        <Expandable title="Advanced Configuration" default-open="false">
+          The advanced template includes pre-configured sections for API docs, guides, and changelog. It also supports custom themes and integrations.
+        </Expandable>
+      </Tab>
+    </Tabs>
+  </Step>
+</Steps>
+
+## Project Configuration
+
+Once your project is created, configure it to match your documentation needs. This includes setting up navigation, themes, and access controls.
+
+<Columns cols={2}>
+  <Card title="Navigation Setup" icon="menu" href="#navigation">
+    Organize your documentation with intuitive navigation structures.
+  </Card>
+  <Card title="Theme Customization" icon="palette" href="#themes">
+    Choose from pre-built themes or create custom styling.
+  </Card>
+</Columns>
+
+### Navigation Structures
+
+<Tabs>
+  <Tab title="Flat Structure" icon="list">
+    Use a simple flat structure for small documentation sites with fewer than 10 pages.
+  </Tab>
+  <Tab title="Hierarchical" icon="folder">
+    Organize content into categories and subcategories for larger sites.
+  </Tab>
+  <Tab title="Tabbed Navigation" icon="layers">
+    Use tabs for different sections like Documentation, API, and Changelog.
+  </Tab>
+</Tabs>
+
+### Access Control
+
+<ExpandableGroup>
+  <Expandable title="Public Access" default-open="true">
+    Make your documentation publicly available for open-source projects or marketing materials.
+  </Expandable>
+  <Expandable title="Private Access" default-open="false">
+    Restrict access to team members only for internal documentation.
+  </Expandable>
+  <Expandable title="Role-Based Permissions" default-open="false">
+    Assign different permissions to team members based on their roles (admin, editor, viewer).
+  </Expandable>
+</ExpandableGroup>
+
+## Adding Content
+
+Start adding content to your project using our Markdown editor or by importing existing documentation.
+
+<Steps>
+  <Step title="Create Pages" icon="file-text">
+    Use the web editor or CLI to create new documentation pages.
+    
+    ```bash
+    kalluri page create introduction.md --content="# Introduction\n\nWelcome to our documentation."
+    ```
+  </Step>
+  <Step title="Import Content" icon="upload">
+    Import existing Markdown files or documentation from other platforms.
+  </Step>
+  <Step title="Organize Structure" icon="folder">
+    Arrange pages into logical groups and set up navigation.
+  </Step>
+</Steps>
+
+<Callout kind="tip">Use our import tools to migrate existing documentation from platforms like GitBook or ReadMe.</Callout>
+
+## Publishing Your Documentation
+
+Once your content is ready, publish it to make it accessible to your audience.
+
+<Tabs>
+  <Tab title="Quick Publish" icon="zap">
+    Publish immediately with default settings for rapid deployment.
+  </Tab>
+  <Tab title="Staged Publishing" icon="clock">
+    Review changes in a staging environment before going live.
+  </Tab>
+</Tabs>
+
+<Expandable title="Custom Domain Setup" default-open="false">
+  Configure a custom domain for professional branding. This involves updating DNS records and verifying domain ownership.
+  
+  | Step | Action | Time |
+  |------|--------|------|
+  | 1 | Purchase domain | 5-10 min |
+  | 2 | Update DNS | 24-48 hours |
+  | 3 | Verify ownership | 5 min |
+  | 4 | Deploy | Instant |
+</Expandable>
+
+## Troubleshooting Common Issues
+
+<ExpandableGroup>
+  <Expandable title="Account Verification Issues" default-open="false">
+    If you don't receive the verification email, check your spam folder or request a new verification link.
+  </Expandable>
+  <Expandable title="Project Creation Errors" default-open="false">
+    Ensure your organization name is unique and contains only alphanumeric characters.
+  </Expandable>
+  <Expandable title="Content Upload Problems" default-open="false">
+    Verify file formats are supported (Markdown, HTML) and file sizes are within limits.
+  </Expandable>
+</ExpandableGroup>
+
+By following this guide, you'll have a fully functional documentation site in under an hour. The platform's intuitive interface and comprehensive features make it easy to maintain and update your documentation as your project evolves. With support for multiple formats, real-time collaboration, and powerful customization options, Kalluri Subbarao Documentation is the perfect solution for all your technical writing needs. This comprehensive setup process ensures you're well-prepared to create professional, accessible documentation that serves your users effectively.

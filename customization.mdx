@@ -1,0 +1,258 @@
+---
+title: Customization
+description: Learn how to customize your documentation to match your brand and requirements
+---
+
+## Branding Your Documentation
+
+Customization is key to creating documentation that aligns with your brand identity and meets specific project requirements. Our platform offers extensive customization options, from visual themes to advanced configuration settings.
+
+<Columns cols={2}>
+  <Card title="Visual Themes" icon="palette" href="#themes">
+    Choose from pre-built themes or create custom color schemes.
+  </Card>
+  <Card title="Layout Options" icon="layout" href="#layout">
+    Customize navigation, sidebars, and page layouts.
+  </Card>
+</Columns>
+
+<Callout kind="info">Customizations are applied at the project level and can be inherited by all pages within that project.</Callout>
+
+## Theme Customization
+
+Select or create custom themes to match your brand's visual identity.
+
+<Tabs>
+  <Tab title="Pre-built Themes" icon="star">
+    Choose from our collection of professionally designed themes.
+    
+    <Expandable title="Theme Options" default-open="false">
+      - Light: Clean, minimal design with light backgrounds
+      - Dark: Modern dark theme for developer-friendly interfaces
+      - Corporate: Professional theme with muted colors
+      - Custom: Build your own theme from scratch
+    </Expandable>
+  </Tab>
+  <Tab title="Custom Colors" icon="droplet">
+    Define custom color palettes for your documentation.
+    
+    <CodeGroup tabs="CSS Variables,Theme Config">
+      ```css
+      :root {
+        --brand-primary: #3B82F6;
+        --brand-secondary: #64748B;
+        --text-primary: #1E293B;
+        --text-secondary: #64748B;
+        --background: #FFFFFF;
+      }
+      ```
+      ```json
+      {
+        "colors": {
+          "primary": "#3B82F6",
+          "secondary": "#64748B",
+          "text": "#1E293B",
+          "background": "#FFFFFF",
+          "accent": "#F59E0B"
+        }
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Layout and Navigation
+
+Customize the structure and navigation of your documentation site.
+
+<Steps>
+  <Step title="Navigation Structure" icon="menu">
+    Configure how your documentation is organized and navigated.
+    
+    <Tabs>
+      <Tab title="Tabbed Layout" icon="layers">
+        Use tabs for different sections like Documentation, API, and Changelog.
+      </Tab>
+      <Tab title="Sidebar Navigation" icon="sidebar">
+        Traditional sidebar with expandable sections.
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Page Layouts" icon="layout">
+    Choose layouts for different types of content.
+    
+    <CodeGroup tabs="Single Column,Two Column">
+      ```markdown
+      ## Single Column Layout
+      
+      This layout uses the full width for content.
+      
+      <Columns cols={1}>
+        <Card title="Content" href="#" />
+      </Columns>
+      ```
+      ```markdown
+      ## Two Column Layout
+      
+      Split content into two columns for comparison.
+      
+      <Columns cols={2}>
+        <Card title="Left Column" href="#" />
+        <Card title="Right Column" href="#" />
+      </Columns>
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Custom CSS" icon="code">
+    Add custom CSS for advanced styling and branding.
+  </Step>
+</Steps>
+
+## Content Customization
+
+Tailor content presentation and functionality to your needs.
+
+<ExpandableGroup>
+  <Expandable title="Syntax Highlighting" default-open="true">
+    Configure code syntax highlighting themes and supported languages.
+    
+    <CodeGroup tabs="Light Theme,Dark Theme">
+      ```javascript
+      // Light theme highlighting
+      function highlightCode(code, language) {
+        return Prism.highlight(code, Prism.languages[language], language);
+      }
+      ```
+      ```python
+      # Dark theme highlighting
+      def highlight_code(code: str, language: str) -> str:
+        return prism.highlight(code, prism.languages[language], language)
+      ```
+    </CodeGroup>
+  </Expandable>
+  <Expandable title="Interactive Elements" default-open="false">
+    Add interactive components like expandable sections, tabs, and code playgrounds.
+  </Expandable>
+  <Expandable title="Search and Filters" default-open="false">
+    Customize search functionality and content filtering options.
+  </Expandable>
+</ExpandableGroup>
+
+## Advanced Configuration
+
+For power users, explore advanced configuration options.
+
+<Tabs>
+  <Tab title="API Configuration" icon="settings">
+    Configure API endpoints, authentication, and data sources.
+    
+    <Request tabs="Configuration,Testing" show-lines="false">
+      ```json
+      {
+        "api": {
+          "baseUrl": "https://api.example.com",
+          "auth": {
+            "type": "bearer",
+            "token": "YOUR_TOKEN"
+          },
+          "endpoints": {
+            "users": "/v1/users",
+            "projects": "/v1/projects"
+          }
+        }
+      }
+      ```
+      ```bash
+      curl -X GET "https://api.example.com/v1/users" \
+        -H "Authorization: Bearer YOUR_TOKEN" \
+        -H "Content-Type: application/json"
+      ```
+    </Request>
+  </Tab>
+  <Tab title="Build Settings" icon="cog">
+    Configure build processes, deployment options, and performance optimizations.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">Use our configuration validation tools to ensure your customizations are correct before deploying.</Callout>
+
+## Deployment and Hosting
+
+Customize deployment settings for different hosting environments.
+
+<Steps>
+  <Step title="Build Configuration" icon="tool">
+    Set up build settings for different output formats and optimization levels.
+  </Step>
+  <Step title="Custom Domains" icon="globe">
+    Configure custom domains and SSL certificates.
+    
+    <Expandable title="Domain Setup" default-open="false">
+      | Step | Action | Details |
+      |------|--------|---------|
+      | 1 | Choose domain | Select available domain name |
+      | 2 | DNS configuration | Update CNAME records |
+      | 3 | SSL setup | Enable HTTPS with Let's Encrypt |
+      | 4 | Verification | Confirm domain ownership |
+    </Expandable>
+  </Step>
+  <Step title="CDN Integration" icon="cloud">
+    Integrate with CDN services for global content delivery.
+  </Step>
+</Steps>
+
+## Troubleshooting Customization
+
+<ExpandableGroup>
+  <Expandable title="Theme Issues" default-open="false">
+    If themes aren't applying correctly, check CSS specificity and browser compatibility.
+  </Expandable>
+  <Expandable title="Layout Problems" default-open="false">
+    Verify responsive design settings and test on different screen sizes.
+  </Expandable>
+  <Expandable title="Performance Concerns" default-open="false">
+    Optimize images, minify CSS/JS, and implement caching for better performance.
+  </Expandable>
+</ExpandableGroup>
+
+## Best Practices for Customization
+
+<Tabs>
+  <Tab title="Accessibility" icon="eye">
+    Ensure your customizations meet accessibility standards (WCAG 2.1 AA).
+  </Tab>
+  <Tab title="Mobile Responsiveness" icon="smartphone">
+    Test customizations on mobile devices and implement responsive design.
+  </Tab>
+  <Tab title="Performance" icon="zap">
+    Optimize custom assets and minimize impact on page load times.
+  </Tab>
+</Tabs>
+
+<Expandable title="Version Control for Customizations" default-open="false">
+  Store your customization configurations in version control to track changes and enable rollbacks.
+  
+  <CodeGroup tabs="Git Workflow,Config File">
+    ```bash
+    # Git workflow for customizations
+    git checkout -b feature/custom-theme
+    # Make changes to theme files
+    git add .
+    git commit -m "Add custom brand theme"
+    git push origin feature/custom-theme
+    ```
+    ```yaml
+    # customization.yaml
+    theme:
+      name: custom-brand
+      colors:
+        primary: "#3B82F6"
+        secondary: "#64748B"
+      fonts:
+        primary: "Inter, sans-serif"
+        secondary: "JetBrains Mono, monospace"
+    ```
+  </CodeGroup>
+</Expandable>
+
+Through thoughtful customization, you can create documentation that not only informs but also reflects your brand's identity and values. Our platform's flexible customization options ensure that your documentation stands out while maintaining usability and accessibility for all users. With comprehensive tools for theming, layout, and advanced configuration, you have the power to create truly unique and effective documentation experiences.

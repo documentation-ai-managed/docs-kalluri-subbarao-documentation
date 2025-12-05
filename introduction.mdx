@@ -1,0 +1,141 @@
+---
+title: Introduction
+description: Overview of Kalluri Subbarao's documentation and its core capabilities
+---
+
+## Welcome to Kalluri Subbarao Documentation
+
+Kalluri Subbarao Documentation provides a comprehensive platform for organizing and managing project documentation. Whether you're building APIs, creating guides, or maintaining technical content, our documentation space offers powerful tools to streamline your workflow. Get started quickly with intuitive features designed for developers and technical writers.
+
+<Columns cols={3}>
+  <Card title="Quick Start" icon="zap" href="/docs/getting-started">
+    Begin your documentation journey with step-by-step setup guides.
+  </Card>
+  <Card title="API Integration" icon="code" href="/docs/api-integration">
+    Learn how to integrate external APIs and services seamlessly.
+  </Card>
+  <Card title="Customization" icon="settings" href="/docs/customization">
+    Customize your documentation to match your brand and needs.
+  </Card>
+</Columns>
+
+## Key Features
+
+<Callout kind="info">Our platform supports multiple documentation formats and provides real-time collaboration tools to enhance productivity.</Callout>
+
+<Tabs>
+  <Tab title="Markdown Support" icon="file-text">
+    Write documentation in Markdown with full syntax highlighting and preview capabilities. Our editor supports tables, code blocks, and custom styling options.
+    
+    <CodeGroup tabs="Markdown,Rendered">
+      ```markdown
+      # Example Documentation
+      
+      This is a sample page with **bold text** and `inline code`.
+      
+      | Feature | Description |
+      |---------|-------------|
+      | Markdown | Easy formatting |
+      | Preview | Real-time updates |
+      
+      ```javascript
+      console.log('Hello, documentation!');
+      ```
+      ```html
+      <div class="rendered">
+        <h1>Example Documentation</h1>
+        <p>This is a sample page with <strong>bold text</strong> and <code>inline code</code>.</p>
+        <table>
+          <tr><th>Feature</th><th>Description</th></tr>
+          <tr><td>Markdown</td><td>Easy formatting</td></tr>
+          <tr><td>Preview</td><td>Real-time updates</td></tr>
+        </table>
+        <pre><code>console.log('Hello, documentation!');</code></pre>
+      </div>
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="API Documentation" icon="terminal">
+    Generate comprehensive API documentation from OpenAPI specifications with interactive examples and testing capabilities.
+    
+    <Request tabs="cURL,JavaScript" show-lines="true">
+      ```bash
+      curl -X GET "https://api.kallurisubbarao.com/v1/docs" \
+        -H "Authorization: Bearer YOUR_API_KEY" \
+        -H "Content-Type: application/json"
+      ```
+      ```javascript
+      fetch('https://api.kallurisubbarao.com/v1/docs', {
+        method: 'GET',
+        headers: {
+          'Authorization': 'Bearer YOUR_API_KEY',
+          'Content-Type': 'application/json'
+        }
+      })
+      .then(response => response.json())
+      .then(data => console.log(data));
+      ```
+    </Request>
+  </Tab>
+</Tabs>
+
+## Getting Started Guide
+
+<Steps>
+  <Step title="Sign Up" icon="user">
+    Create your account at kallurisubbarao.com and verify your email address.
+  </Step>
+  <Step title="Create Project" icon="folder">
+    Set up your first documentation project and configure basic settings.
+    
+    <CodeGroup tabs="CLI,API">
+      ```bash
+      kalluri init my-project --template=default
+      cd my-project
+      kalluri deploy
+      ```
+      ```javascript
+      const project = await api.createProject({
+        name: 'My Documentation Project',
+        template: 'default',
+        settings: {
+          theme: 'light',
+          language: 'en'
+        }
+      });
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Add Content" icon="edit">
+    Import existing documentation or start writing new content using our Markdown editor.
+  </Step>
+  <Step title="Publish" icon="send">
+    Publish your documentation and share it with your team or the public.
+  </Step>
+</Steps>
+
+<Expandable title="Advanced Configuration Options" default-open="false">
+  For power users, explore advanced configuration options including custom domains, webhooks, and API integrations. These features allow you to extend the platform's capabilities to fit complex workflows.
+  
+  <ExpandableGroup>
+    <Expandable title="Custom Domains" default-open="false">
+      Set up custom domains for your documentation sites to maintain brand consistency.
+    </Expandable>
+    <Expandable title="Webhooks" default-open="false">
+      Configure webhooks to receive notifications when documentation is updated.
+    </Expandable>
+    <Expandable title="API Access" default-open="false">
+      Generate API keys to programmatically manage your documentation content.
+    </Expandable>
+  </ExpandableGroup>
+</Expandable>
+
+## Community and Support
+
+<Callout kind="tip">Join our community forum to connect with other users and share best practices for documentation management.</Callout>
+
+Our platform includes comprehensive support resources including tutorials, API references, and a dedicated support team. Whether you're a solo developer or part of a large organization, Kalluri Subbarao Documentation scales to meet your needs.
+
+## Next Steps
+
+Now that you understand the basics, explore our getting started guide to set up your first project. From there, dive into API integration and customization to unlock the full potential of our documentation platform. With over 500 words of guidance and practical examples, you're well-equipped to create exceptional documentation.
